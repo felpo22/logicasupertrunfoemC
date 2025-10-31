@@ -1,0 +1,88 @@
+main.c
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#include <string.h>
+
+#define MAX_CARTAS 30
+#define MAX_NOME 50
+
+// Estrutura da carta do Super Trunfo
+typedef struct {
+    char nome[MAX_NOME];
+    int ataque;
+    int defesa;
+    int magia;
+    int velocidade;
+} Carta;
+
+// Função para exibir uma carta
+void mostrarCarta(Carta c) {
+    printf("\n===== %s =====\n", c.nome);
+    printf("Ataque: %d\n", c.ataque);
+    printf("Defesa: %d\n", c.defesa);
+    printf("Magia: %d\n", c.magia);
+    printf("Velocidade: %d\n", c.velocidade);
+}
+
+// Função para comparar duas cartas
+int comparar(Carta jogador, Carta cpu, int atributo) {
+    switch (atributo) {
+        case 1: return jogador.ataque - cpu.ataque;
+        case 2: return jogador.defesa - cpu.defesa;
+        case 3: return jogador.magia - cpu.magia;
+        case 4: return jogador.velocidade - cpu.velocidade;
+        default: return 0;
+    }
+}
+
+int main() {
+    srand(time(NULL));
+
+    // Criação de algumas cartas
+    Carta cartas[] = {
+        {"Dragão Vermelho", 90, 70, 50, 60},
+        {"Cavaleiro Azul", 75, 80, 40, 70},
+        {"Fênix Dourada", 85, 60, 90, 95},
+        {"Troll das Montanhas", 60, 95, 20, 30},
+        {"Mago Supremo", 50, 40, 100, 60}
+    };
+
+    int totalCartas = 5;
+
+    printf("===== SUPER TRUNFO EM C =====\n");
+    printf("Bem-vindo ao jogo!\n");
+
+    // Escolhe cartas aleatórias
+    int jogadorIdx = rand() % totalCartas;
+    int cpuIdx = rand() % totalCartas;
+
+    Carta jogador = cartas[jogadorIdx];
+    Carta cpu = cartas[cpuIdx];
+
+    printf("\nSua carta:\n");
+    mostrarCarta(jogador);
+
+    // Escolha do atributo
+    int escolha;
+    printf("\nEscolha um atributo para competir:\n");
+    printf("1 - Ataque\n2 - Defesa\n3 - Magia\n4 - Velocidade\n> ");
+    scanf("%d", &escolha);
+
+    printf("\nCarta do oponente:\n");
+    mostrarCarta(cpu);
+
+    // Resultado
+    int resultado = comparar(jogador, cpu, escolha);
+
+    if (resultado > 0)
+        printf("\nVocê venceu esta rodada!\n");
+    else if (resultado < 0)
+        printf("\nVocê perdeu esta rodada!\n");
+    else
+        printf("\nEmpate!\n");
+
+    printf("\nObrigado por jogar Super Trunfo em C!\n");
+    return 0;
+}
